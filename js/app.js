@@ -116,7 +116,8 @@
     empty.hidden = items.length > 0;
     empty.textContent = isProf ? ((C.guestTabs || {})[state.readSession] ? 'This session is a guest lecture — see Guest lectures in the menu.' : 'Materials for this session will be added after the class.') : 'No guest lecture in this session.';
     var notes = (C.sessionNotes || {})[state.readSession];
-    renderNotes(notes && (notes.tab || 'guest') === state.readTab ? notes : null);
+    var talk = state.readTab === 'guest' && (C.guestNotes || {})[state.readSession];
+    renderNotes(talk || (notes && (notes.tab || 'guest') === state.readTab ? notes : null));
   }
 
   function renderNotes(n) {
